@@ -391,7 +391,7 @@ class OrderEarningCalculator
 
             $eligible = array_filter(
                 $rates,
-                static fn($rate) => in_array($rate->getId(), $eligibleRateIds, true),
+                static fn($rate) => in_array((int) $rate->getId(), $eligibleRateIds, true),
             );
 
             if (empty($eligible)) {

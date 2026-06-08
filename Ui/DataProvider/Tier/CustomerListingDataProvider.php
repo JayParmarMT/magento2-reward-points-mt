@@ -8,7 +8,7 @@ use Magento\Framework\App\RequestInterface;
 use Magento\Ui\DataProvider\AbstractDataProvider;
 use Meetanshi\RewardPoints\Model\ResourceModel\Account\CollectionFactory as AccountCollectionFactory;
 use Meetanshi\RewardPoints\Model\ResourceModel\Account\Collection as AccountCollection;
-use Magento\Framework\DB\Expr as Zend_Db_Expr;
+use Magento\Framework\DB\Sql\Expression as Zend_Db_Expr;
 
 /**
  * Data provider for the Tier Customer Listing embedded in the Tier edit form.

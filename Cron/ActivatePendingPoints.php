@@ -69,7 +69,7 @@ class ActivatePendingPoints
             ->from($txnTable, ['transaction_id', 'account_id', 'points_delta'])
             ->where('status = ?', TransactionInterface::STATUS_PENDING)
             ->where('points_delta > 0')
-            ->where('created_at <= ?', new \Magento\Framework\DB\Expr('DATE_SUB(NOW(), INTERVAL 1 MINUTE)'));
+            ->where('created_at <= ?', new \Magento\Framework\DB\Sql\Expression('DATE_SUB(NOW(), INTERVAL 1 MINUTE)'));
 
         $rows = $connection->fetchAll($select);
 
@@ -107,7 +107,7 @@ class ActivatePendingPoints
                 // Sum points from the transactions we're activating
                 $pointsToAdd = (int) $connection->fetchOne(
                     $connection->select()
-                        ->from($txnTable, new \Magento\Framework\DB\Expr('COALESCE(SUM(points_delta), 0)'))
+                        ->from($txnTable, new \Magento\Framework\DB\Sql\Expression('COALESCE(SUM(points_delta), 0)'))
                         ->where('transaction_id IN (?)', $transactionIds)
                         ->where('status = ?', TransactionInterface::STATUS_PENDING),
                 );

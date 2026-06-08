@@ -215,7 +215,7 @@ class TierCalculator
             ->join(
                 ['t' => $txnTable],
                 'a.account_id = t.account_id',
-                ['total' => new \Magento\Framework\DB\Expr('COALESCE(SUM(t.points_delta), 0)')],
+                ['total' => new \Magento\Framework\DB\Sql\Expression('COALESCE(SUM(t.points_delta), 0)')],
             )
             ->where('a.customer_id = ?', $customerId)
             ->where('a.website_id = ?', $websiteId)
@@ -245,7 +245,7 @@ class TierCalculator
         $select = $connection->select()
             ->from(
                 $connection->getTableName('sales_order'),
-                ['total' => new \Magento\Framework\DB\Expr('COALESCE(SUM(grand_total), 0)')],
+                ['total' => new \Magento\Framework\DB\Sql\Expression('COALESCE(SUM(grand_total), 0)')],
             )
             ->where('customer_id = ?', $customerId)
             ->where('status IN (?)', $orderStatuses);

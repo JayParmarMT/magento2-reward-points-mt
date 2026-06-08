@@ -170,7 +170,7 @@ class Collection extends TransactionCollection implements SearchResultInterface
             ['ce' => $this->getTable('customer_entity')],
             'main_table.customer_id = ce.entity_id',
             [
-                'customer_name' => new \Magento\Framework\DB\Expr("CONCAT(COALESCE(ce.firstname, ''), ' ', COALESCE(ce.lastname, ''))"),
+                'customer_name' => new \Magento\Framework\DB\Sql\Expression("CONCAT(COALESCE(ce.firstname, ''), ' ', COALESCE(ce.lastname, ''))"),
                 'customer_email' => 'ce.email',
             ],
         );

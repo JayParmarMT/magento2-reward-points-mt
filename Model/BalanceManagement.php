@@ -350,7 +350,7 @@ class BalanceManagement implements BalanceManagementInterface
         $txnTable = $this->transactionResource->getMainTable();
 
         $select = $connection->select()
-            ->from($txnTable, new \Magento\Framework\DB\Expr('COALESCE(SUM(points_delta), 0)'))
+            ->from($txnTable, new \Magento\Framework\DB\Sql\Expression('COALESCE(SUM(points_delta), 0)'))
             ->where('account_id = ?', $account->getAccountId())
             ->where('status = ?', TransactionInterface::STATUS_ACTIVE);
 

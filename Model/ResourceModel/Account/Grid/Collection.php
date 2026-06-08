@@ -14,7 +14,7 @@ use Magento\Framework\Model\ResourceModel\Db\AbstractDb;
 use Magento\Framework\View\Element\UiComponent\DataProvider\Document;
 use Meetanshi\RewardPoints\Model\ResourceModel\Account\Collection as AccountCollection;
 use Psr\Log\LoggerInterface;
-use Magento\Framework\DB\Expr as Zend_Db_Expr;
+use Magento\Framework\DB\Sql\Expression as Zend_Db_Expr;
 
 /**
  * Account Grid Collection for Tier Customer Listing

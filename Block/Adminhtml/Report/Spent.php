@@ -48,7 +48,7 @@ class Spent extends Template
                 $tableName,
                 [
                     'date' => $dateExpr,
-                    'points' => new \Magento\Framework\DB\Expr('ABS(SUM(points_delta))'),
+                    'points' => new \Magento\Framework\DB\Sql\Expression('ABS(SUM(points_delta))'),
                 ],
             )
             ->where('points_delta < 0')
@@ -80,7 +80,7 @@ class Spent extends Template
         $tableName = $collection->getMainTable();
 
         $select = $connection->select()
-            ->from($tableName, [new \Magento\Framework\DB\Expr('ABS(SUM(points_delta))')])
+            ->from($tableName, [new \Magento\Framework\DB\Sql\Expression('ABS(SUM(points_delta))')])
             ->where('points_delta < 0')
             ->where('action_code NOT IN (?)', ['expire']);
 
@@ -165,21 +165,21 @@ class Spent extends Template
      * @param string $period
      * @param \Magento\Framework\DB\Adapter\AdapterInterface $connection
      * @param string $field
-     * @return \Magento\Framework\DB\Expr
+     * @return \Magento\Framework\DB\Sql\Expression
      */
     private function getDateGroupExpression(
         string $period,
         \Magento\Framework\DB\Adapter\AdapterInterface $connection,
         string $field,
-    ): \Magento\Framework\DB\Expr {
+    ): \Magento\Framework\DB\Sql\Expression {
         return match ($period) {
-            'week' => new \Magento\Framework\DB\Expr(
+            'week' => new \Magento\Framework\DB\Sql\Expression(
                 "DATE_FORMAT($field, '%Y-%u')",
             ),
-            'month' => new \Magento\Framework\DB\Expr(
+            'month' => new \Magento\Framework\DB\Sql\Expression(
                 "DATE_FORMAT($field, '%Y-%m')",
             ),
-            default => new \Magento\Framework\DB\Expr(
+            default => new \Magento\Framework\DB\Sql\Expression(
                 "DATE($field)",
             ),
         };

@@ -62,7 +62,7 @@ class Collection extends AbstractCollection
             ->joinInner(
                 ['sw' => $this->getTable('store_website')],
                 'sw.website_id = rw.website_id AND sw.website_id != 0',
-                ['websites' => new \Magento\Framework\DB\Expr("GROUP_CONCAT(DISTINCT sw.name ORDER BY sw.name SEPARATOR ', ')")],
+                ['websites' => new \Magento\Framework\DB\Sql\Expression("GROUP_CONCAT(DISTINCT sw.name ORDER BY sw.name SEPARATOR ', ')")],
             )
             ->where('rw.rule_type = ?', $ruleType)
             ->group('rw.rule_id');
@@ -75,7 +75,7 @@ class Collection extends AbstractCollection
             ->joinInner(
                 ['cg' => $this->getTable('customer_group')],
                 'cg.customer_group_id = rg.customer_group_id',
-                ['customer_groups' => new \Magento\Framework\DB\Expr("GROUP_CONCAT(DISTINCT cg.customer_group_code ORDER BY cg.customer_group_code SEPARATOR ', ')")],
+                ['customer_groups' => new \Magento\Framework\DB\Sql\Expression("GROUP_CONCAT(DISTINCT cg.customer_group_code ORDER BY cg.customer_group_code SEPARATOR ', ')")],
             )
             ->where('rg.rule_type = ?', $ruleType)
             ->group('rg.rule_id');

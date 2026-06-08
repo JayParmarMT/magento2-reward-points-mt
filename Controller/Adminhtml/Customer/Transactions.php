@@ -79,7 +79,7 @@ class Transactions extends Action implements HttpGetActionInterface
 
         // total count
         $countSelect = clone $select;
-        $countSelect->reset(\Magento\Framework\DB\Select::COLUMNS)->columns(new \Magento\Framework\DB\Expr('COUNT(*)'));
+        $countSelect->reset(\Magento\Framework\DB\Select::COLUMNS)->columns(new \Magento\Framework\DB\Sql\Expression('COUNT(*)'));
         $total = (int) $connection->fetchOne($countSelect);
         $pages = max(1, (int) ceil($total / self::PAGE_SIZE));
         $page  = min($page, $pages);
